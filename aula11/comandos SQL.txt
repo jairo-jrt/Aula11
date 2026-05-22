@@ -1,0 +1,21 @@
+CREATE DATABASE bd_aula11_banco;
+
+USE bd_aula11_banco
+
+CREATE TABLE tb_produtos (
+		id INT AUTO_INCREMENT PRIMARY KEY,
+		produto VARCHAR(255),
+		preco DECIMAL(10, 2),
+		vendidos INT
+);
+
+LOAD DATA INFILE 'C:\\Users\\jairo.temerozo\\Documents\\Big Data\\Algoritmos\\AULA_11\\base1.csv'
+INTO TABLE tb_produtos
+FIELDS TERMINATED BY ';'
+OPTIONALLY ENCLOSED BY '"'
+LINES TERMINATED BY '\n'
+IGNORE 1 ROWS
+(produto, preco, vendidos);
+
+SELECT * FROM tb_produtos;
+SELECT * FROM tb_produtos LIMIT 20;
